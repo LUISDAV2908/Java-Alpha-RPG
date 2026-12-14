@@ -72,7 +72,7 @@ public class Juego {
         System.out.println("Arma legendaria :"+arma.getNombre());
         jugador.getInventario().agregarItem(arma);
         if(!jugador.tieneArmaEquipada()){
-            jugador.equiparArma((Arma)item);;
+            jugador.equiparArma((Arma)item);
         }else{
            System.out.println("El arma se fue a tu inventario"); 
         }

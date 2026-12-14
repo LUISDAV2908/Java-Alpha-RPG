@@ -1,5 +1,5 @@
 package entidades;
 
 public enum TipoEnemigo {
-    Lobo, Bandido, Goblin
+    Alux, Balam, Uay_Chivo, Xtabay, Tukuluchu, Camazotz, AH_PUCH
 }
