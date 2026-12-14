@@ -1,0 +1,209 @@
+{
+  "zonaInicial": "kajtalil_kiin",
+  "xInicial": 4,
+  "yInicial": 4,
+  "zonas": [
+    {
+      "id": "kajtalil_kiin",
+      "nombre": "Kajtalil K'iin (Pueblo del Sol)",
+      "descripcion": "Aldea sagrada iluminada por antorchas de copal. Aquí estás a salvo de las sombras del Xibalbá.",
+      "esZonaSegura": true,
+      "mapaFilas": [
+        "##########",
+        "#..N.....#",
+        "#........#",
+        "#........#",
+        "#........P",
+        "#...N....#",
+        "#........#",
+        "#........#",
+        "#........#",
+        "##########"
+      ],
+      "enemigosPosibles": [],
+      "jefeZona": null,
+      "npcs": [
+        {
+          "nombre": "Aj Men Ixchel",
+          "rol": "BOTICARIO",
+          "dialogo": "Que los dioses guíen tus pasos. Lleva estas pociones antes de cruzar a la selva.",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "nombre": "Herrero Balam-Ek",
+          "rol": "ARMERO",
+          "dialogo": "La obsidiana de estas tierras corta hasta la oscuridad misma.",
+          "x": 4,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "kaaxil_balam",
+      "nombre": "K'áaxil Balam (Selva del Jaguar)",
+      "descripcion": "Árboles de ceiba gigantes cubren el cielo. Los Aluxes vigilan entre la maleza.",
+      "esZonaSegura": false,
+      "mapaFilas": [
+        "####P#####",
+        "#........#",
+        "#..###...#",
+        "#..#.....#",
+        "P..#.....P",
+        "#........#",
+        "#....###.#",
+        "#........#",
+        "#........#",
+        "##########"
+      ],
+      "enemigosPosibles": ["ALUX", "BALAM"],
+      "jefeZona": null,
+      "npcs": []
+    },
+    {
+      "id": "kooben_nikte",
+      "nombre": "K'óoben Nikte' (Pradera Floral)",
+      "descripcion": "Un campo cubierto de flores de mayo. El canto de la Xtabay resuena en la brisa.",
+      "esZonaSegura": false,
+      "mapaFilas": [
+        "##########",
+        "#......N.#",
+        "#..##....#",
+        "#........#",
+        "#....##..#",
+        "#........#",
+        "#..##....#",
+        "#........#",
+        "#........#",
+        "####P#####"
+      ],
+      "enemigosPosibles": ["XTABAY", "TUNKULUCHU"],
+      "jefeZona": null,
+      "npcs": [
+        {
+          "nombre": "Viajero Kinich",
+          "rol": "BOTICARIO",
+          "dialogo": "Pocos llegan hasta esta pradera. Tengo elixires raros si tienes oro.",
+          "x": 7,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "kaakil_wits",
+      "nombre": "K'áak'il Wits (Montaña de Fuego)",
+      "descripcion": "Ríos de magma iluminan la roca volcánica. El calor del inframundo se siente cerca.",
+      "esZonaSegura": false,
+      "mapaFilas": [
+        "##########",
+        "#......L.#",
+        "#..###...#",
+        "#..#.....#",
+        "P..#.....P",
+        "#..###...#",
+        "#........#",
+        "#........#",
+        "#........#",
+        "##########"
+      ],
+      "enemigosPosibles": ["UAY_CHIVO", "CAMAZOTZ"],
+      "jefeZona": null,
+      "npcs": []
+    },
+    {
+      "id": "noj_kaaj_kujoob",
+      "nombre": "Noj Kaaj K'ujo'ob (Ciudad de los Dioses)",
+      "descripcion": "Pirámides colosales envueltas en niebla oscura. En la cima aguarda Ah Puch.",
+      "esZonaSegura": false,
+      "mapaFilas": [
+        "##########",
+        "#........#",
+        "#.##..##.#",
+        "#........#",
+        "P.......J#",
+        "#........#",
+        "#.##..##.#",
+        "#........#",
+        "#........#",
+        "##########"
+      ],
+      "enemigosPosibles": ["CAMAZOTZ"],
+      "jefeZona": "AH_PUCH",
+      "npcs": []
+    }
+  ],
+  "conexiones": [
+    {
+      "origenId": "kajtalil_kiin",
+      "xOrigen": 9,
+      "yOrigen": 4,
+      "destinoId": "kaaxil_balam",
+      "xDestino": 1,
+      "yDestino": 4,
+      "descripcion": "Cruzas el puente de piedra hacia K'áaxil Balam."
+    },
+    {
+      "origenId": "kaaxil_balam",
+      "xOrigen": 0,
+      "yOrigen": 4,
+      "destinoId": "kajtalil_kiin",
+      "xDestino": 8,
+      "yDestino": 4,
+      "descripcion": "Regresas al refugio de Kajtalil K'iin."
+    },
+    {
+      "origenId": "kaaxil_balam",
+      "xOrigen": 4,
+      "yOrigen": 0,
+      "destinoId": "kooben_nikte",
+      "xDestino": 4,
+      "yDestino": 8,
+      "descripcion": "Tomas el sendero norte hacia la pradera K'óoben Nikte'."
+    },
+    {
+      "origenId": "kooben_nikte",
+      "xOrigen": 4,
+      "yOrigen": 9,
+      "destinoId": "kaaxil_balam",
+      "xDestino": 4,
+      "yDestino": 1,
+      "descripcion": "Vuelves hacia la espesura de K'áaxil Balam."
+    },
+    {
+      "origenId": "kaaxil_balam",
+      "xOrigen": 9,
+      "yOrigen": 4,
+      "destinoId": "kaakil_wits",
+      "xDestino": 1,
+      "yDestino": 4,
+      "descripcion": "Subes el puente colgante de obsidiana hacia K'áak'il Wits."
+    },
+    {
+      "origenId": "kaakil_wits",
+      "xOrigen": 0,
+      "yOrigen": 4,
+      "destinoId": "kaaxil_balam",
+      "xDestino": 8,
+      "yDestino": 4,
+      "descripcion": "Desciendes de regreso a K'áaxil Balam."
+    },
+    {
+      "origenId": "kaakil_wits",
+      "xOrigen": 9,
+      "yOrigen": 4,
+      "destinoId": "noj_kaaj_kujoob",
+      "xDestino": 1,
+      "yDestino": 4,
+      "descripcion": "Atraviesas el portal ceremonial hacia Noj Kaaj K'ujo'ob."
+    },
+    {
+      "origenId": "noj_kaaj_kujoob",
+      "xOrigen": 0,
+      "yOrigen": 4,
+      "destinoId": "kaakil_wits",
+      "xDestino": 8,
+      "yDestino": 4,
+      "descripcion": "Retrocedes hacia las faldas de K'áak'il Wits."
+    }
+  ]
+}
