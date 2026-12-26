@@ -18,8 +18,8 @@ public class fabricaEnemigos {
                 return new Enemigo("Tukuluchu",80,90,50,false,TipoEnemigo.TUKULUCHU);
             case UAY_CHIVO:
                 return new Enemigo("Uay Chivo",25,55,20,false,TipoEnemigo.UAY_CHIVO);
-            case CAMAZOTS:
-                return new Enemigo("Camazotz",90,110,90,false,TipoEnemigo.CAMAZOTS);
+            case CAMAZOTZ:
+                return new Enemigo("Camazotz",90,110,90,false,TipoEnemigo.CAMAZOTZ);
             case AH_PUCH:
                 return new Enemigo("Ah Puch",190,300,200,true,TipoEnemigo.AH_PUCH);
             default:

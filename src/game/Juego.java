@@ -41,6 +41,8 @@ public class Juego {
         while (jugando) {
             boolean seMovio = menu.menuPrincipal(jugador, mundo);
             if (seMovio) {
+                System.out.print("\nPresiona Enter para continuar...");
+                scanner.nextLine();
                 if (mundo.hayArmaLegendaria(jugador.getX(), jugador.getY())) {
                     encontrarArmaLegendaria();
                     mundo.recogerArmaLegendaria(jugador.getX(), jugador.getY());
@@ -90,11 +92,10 @@ public class Juego {
     private void iniciarCombate() {
         Enemigo enemigo = fabricaEnemigos.crearAleatorio(mundo.getZonaActual().getEnemigosPosibles());
         if (enemigo == null){
-            System.out.println("DEBUG: SALIO POR QUE ES NULL");
+            
             return;
         }
-        System.out.println("[DEBUG] Enemigo creado: " + enemigo.getNombre() + " | PS: " + enemigo.getPs());
-
+       
         SistemaCombate combate = new SistemaCombate(scanner);
         combate.iniciarCombate(jugador, enemigo);
     }
