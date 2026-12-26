@@ -17,9 +17,19 @@ public class NPC {
         this.tienda = tienda;
     }
 
-    public String getNombre() { return nombre; }
-    public String getDialogo() { return dialogo; }
-    public int getX() { return x; }
-    public int getY() { return y; }
-    public List<Item> getTienda() { return tienda; }
+    public String getNombre() { 
+        return nombre; 
+    }
+    public String getDialogo() { 
+        return dialogo; 
+    }
+    public int getX() { 
+        return x; 
+    }
+    public int getY() { 
+        return y; 
+    }
+    public List<Item> getTienda() { 
+        return tienda; 
+    }
 }
