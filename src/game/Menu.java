@@ -14,6 +14,22 @@ public class Menu{
         this.scanner = scanner;
     }
 
+    public void mostrarMapaMundo(Mundo mundo){
+        String idActual = mundo.getZonaActual().getId();
+
+        String pueblo = idActual.equals("kajtalil_kiin") ? "[*Pueblo*]" : "[ Pueblo ]";
+        String bosque = idActual.equals("kaaxil_balam") ? "[*Bosque*]" : "[ Bosque ]";
+        String pradera = idActual.equals("kooben_nikte") ? "[*Pradera*]" : "[ Pradera ]";
+        String volcan = idActual.equals("kaakil_wits") ? "[*Volcan*]" : "[ Volcan ]";
+        String ciudad = idActual.equals("noj_kaaj_kujoob") ? "[*Ciudad*]" : "[ Ciudad ]";
+
+        System.out.println("\n--- Mapa del Mundo ---");
+        System.out.println("              " + pradera);
+        System.out.println("                  |");
+        System.out.println(pueblo + " --- " + bosque + " --- " + volcan + " --- " + ciudad);
+        System.out.println("(* = Tu ubicacion actual)");
+    }
+
     
     public void mostrarInventario(Jugador jugador){
         System.out.println("---Inventario---");
@@ -39,37 +55,34 @@ public class Menu{
     }
 
     public boolean menuPrincipal(Jugador jugador, Mundo mundo){
-        System.out.println(jugador.getNombre()+" Vida: "+ jugador.getPs());
-        System.out.println("1.Moverse(WASD)");
-        System.out.println("2.Inventario");
-        System.out.println("3.Salir del juego");
+        mostrarMapaMundo(mundo);
+        mostrarMapa(jugador, mundo);
+        System.out.println(jugador.getNombre() + " | Vida: " + jugador.getPs() + " | Oro: " + jugador.getOro());
+        System.out.print("[WASD] Mover | [F] Inventario | [L] Salir > ");
 
-        if(!scanner.hasNextInt()){
-            System.out.println("Opcion invalida");
-            scanner.nextLine();
+        String entrada = scanner.nextLine().trim().toUpperCase();
+        if (entrada.isEmpty()) {
             return false;
         }
 
-        int index = scanner.nextInt();
-        scanner.nextLine();
-        switch(index) {
-            case 1:
-                System.out.println("A donde nos movemos: ");
-                String direccion = scanner.nextLine().toUpperCase();
-                System.out.println("Moviendote");
-                return mundo.moverJugador(jugador, direccion);
-            case 2:
+        char tecla = entrada.charAt(0);
+        switch (tecla) {
+            case 'W':
+            case 'A':
+            case 'S':
+            case 'D':
+                return mundo.moverJugador(jugador, String.valueOf(tecla));
+            case 'F':
                 mostrarInventario(jugador);
                 return false;
-            case 3:
+            case 'L':
                 System.out.println("Saliendo del juego...");
                 System.exit(0);
                 return false;
             default:
-                System.out.println("Opcion no valida");
+                System.out.println("Tecla no valida. Usa W, A, S, D, F o L.");
                 return false;
         }
-
     }
     public void mostrarMapa(Jugador jugador, Mundo mundo) {
         char[][] matriz = mundo.getZonaActual().getMatriz();

@@ -27,9 +27,14 @@ public class Juego {
     public Juego() {
         scanner = new Scanner(System.in);
         menu = new Menu(scanner);
+        System.out.print("Ingresa el nombre de tu jugador");
+        String nombreJugador = scanner.nextLine().trim();
+        if(nombreJugador.isEmpty()){
+            nombreJugador = "Guerrero maya";
+        }
         // Primero creamos al jugador para que Mundo pueda asignarle su posición inicial del JSON
-        jugador = new Jugador("Jugador", 150, 5);
-        mundo = new Mundo("recursos/mapa.json", jugador);
+        jugador = new Jugador(nombreJugador, 150, 5);
+        mundo = new Mundo("src/mundo/mapa.json", jugador);
     }
 
     public void iniciar() {
@@ -84,7 +89,11 @@ public class Juego {
 
     private void iniciarCombate() {
         Enemigo enemigo = fabricaEnemigos.crearAleatorio(mundo.getZonaActual().getEnemigosPosibles());
-        if (enemigo == null) return;
+        if (enemigo == null){
+            System.out.println("DEBUG: SALIO POR QUE ES NULL");
+            return;
+        }
+        System.out.println("[DEBUG] Enemigo creado: " + enemigo.getNombre() + " | PS: " + enemigo.getPs());
 
         SistemaCombate combate = new SistemaCombate(scanner);
         combate.iniciarCombate(jugador, enemigo);

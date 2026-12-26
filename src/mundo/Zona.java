@@ -13,7 +13,7 @@ public class Zona {
     private List<String> mapaFilas;
     private transient char[][] matriz;
     private List<NPC> npcs = new ArrayList<>();
-    private List<TipoEnemigo> EnemysPosibles;
+    private List<TipoEnemigo> enemigosPosibles;
     private TipoEnemigo JefeZona;
     private transient List<Conexion> conexiones = new ArrayList<>();
 
@@ -61,7 +61,7 @@ public class Zona {
     public String getDescripcion() { return descripcion; }
     public boolean isEsZonaSegura() { return esZonaSegura; }
     public char[][] getMatriz() { return matriz; }
-    public List<TipoEnemigo> getEnemigosPosibles() { return EnemysPosibles; }
+    public List<TipoEnemigo> getEnemigosPosibles() { return enemigosPosibles; }
     public TipoEnemigo getJefeZona() { return JefeZona; }
     public List<NPC> getNpcs() { return npcs; }
 }
