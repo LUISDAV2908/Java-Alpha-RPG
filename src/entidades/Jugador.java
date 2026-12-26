@@ -15,6 +15,7 @@ public class Jugador extends Entidad {
     private int DominioHacha;
     private int DominioArco;
     private int DominioDaga;
+    private int Oro;
     
     public Jugador(String nombre, int Ps, int Pa){
         super(nombre, Ps, Pa);
@@ -25,6 +26,8 @@ public class Jugador extends Entidad {
         this.DominioDeEspada=1;
         this.DominioArco=1;
         this.DominioHacha=1;
+        this.DominioDaga = 1;
+        this.Oro = 50;
         
         Arma armaInicial = Arma.espadaMadera();
         inventario.agregarItem( armaInicial);
@@ -72,7 +75,7 @@ public class Jugador extends Entidad {
         nivel++;
         experiencia=0;
         experienciaNecesaria +=50;
-        Ps +=20;
+        PsMax +=20;
         Pa +=10;
         DominioDeEspada+=2;
         DominioHacha+=2;
@@ -134,4 +137,22 @@ public class Jugador extends Entidad {
     public  boolean tieneArmaEquipada(){
         return armaEquipada != null;
     }
+    public int getOro() {
+        return Oro;
+    }
+    public void ganarOro(int cantidad) {
+        if (cantidad > 0) {
+            Oro += cantidad;
+            System.out.println("Has obtenido " + cantidad + " de oro. Total: " + Oro);
+        }
+    }
+
+    public boolean gastarOro(int cantidad) {
+    if (Oro >= cantidad) {
+        Oro -= cantidad;
+        return true;
+    }
+    System.out.println("No tienes suficiente oro.");
+    return false;
+}
 }

@@ -71,5 +71,20 @@ public class Menu{
         }
 
     }
+    public void mostrarMapa(Jugador jugador, Mundo mundo) {
+        char[][] matriz = mundo.getZonaActual().getMatriz();
+        System.out.println("\n=== " + mundo.getZonaActual().getNombre() + " ===");
+        for (int y = 0; y < matriz.length; y++) {
+            for (int x = 0; x < matriz[y].length; x++) {
+                if (jugador.getX() == x && jugador.getY() == y) {
+                    System.out.print("@ ");
+                } else {
+                    System.out.print(matriz[y][x] + " ");
+                }
+            }
+            System.out.println();
+        }
+        System.out.println("Leyenda: @ Jugador | # Muro | N Vendedor | P Puente/Portal | L Cofre | J Jefe");
+    }
 
 }
